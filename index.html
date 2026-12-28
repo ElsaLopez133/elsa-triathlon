@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elsa López · Entrenadora de triatlón online</title>
+<title>Elsa López Pérez · Entrenadora de triatlón online</title>
+<meta name="claude:search" content="Bilingual Spanish and English personal website for an online triathlon coach. Visitors read her story, coaching approach, races, qualifications, projects and services, and contact her. Warm sand and sage design with rounded photo cards and a horizontally scrolling race gallery. A coach portfolio or landing page.">
 <meta name="description" content="Entrenamiento de triatlón online con objetivos realistas, progresión paso a paso y prehabilitación. / Online triathlon coaching with realistic goals, gradual progression and prehab.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +70,17 @@
   @media (max-width:820px){.split{grid-template-columns:1fr;gap:1rem}}
   .prose p{margin:0 0 1.1rem;max-width:38rem}
 
+  .fl{font-family:var(--body);font-weight:600}
+  .fl-m{font-size:15px;fill:#6B777C}.fl-s{font-size:14px;fill:#6B777C;font-weight:500}.fl-d{font-size:16px;fill:var(--ink);font-weight:700}
+  .climb{margin:3rem 0 3.5rem}
+  .climb svg{display:block;width:100%;height:auto}
+  .climb .pct{font:600 15px var(--body);fill:var(--ink)}
+  .climb .pct.lt{fill:#fff}.climb .pct.grey{fill:#6B777C}
+  .climb .wk{font:500 14px var(--body);fill:#6B777C}
+  .climb figcaption{max-width:40rem;margin:1.2rem auto 0;text-align:center;font-size:1.15rem;line-height:1.6}
+  .tech h3{font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:800;letter-spacing:-.03em}
+  .tech{margin-top:3rem}
+  @media (max-width:600px){.climb .scroll{overflow-x:auto;margin:0 -2rem;padding:0 2rem}.climb svg{min-width:640px}.climb .pct{font-size:21px}.climb .wk{font-size:21px}.climb figcaption{font-size:1.05rem}}
   /* principles */
   .principles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:2.5rem 3.5rem}
   .principles p{margin:0;color:var(--ink)}
@@ -84,6 +96,8 @@
   .gallery{--gut:max(2rem,calc((100vw - 72rem)/2 + 2rem));display:flex;gap:1.1rem;overflow-x:auto;padding:2.5rem var(--gut) 1rem;scroll-padding-inline:var(--gut);scroll-snap-type:x proximity}
   .gallery figure{flex:0 0 clamp(14rem,24vw,18rem);margin:0;scroll-snap-align:start}
   .gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:var(--line)}
+  .gallery figure.wide{flex-basis:clamp(19rem,40vw,30rem)}
+  .gallery figure.wide img{aspect-ratio:auto;height:calc(clamp(14rem,24vw,18rem)*1.25);width:100%}
   .gallery figcaption{font-size:.95rem;margin-top:.6rem;line-height:1.35}
   .gallery figcaption span.d{display:block;color:var(--muted);font-size:.88rem}
 
@@ -127,7 +141,7 @@
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">elsa lópez</a>
+    <a class="logo" href="#top">Elsa López Pérez</a>
     <nav aria-label="Menú">
       <a class="navlink" href="#sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
       <a class="navlink" href="#como-entreno"><span lang="es">Cómo entreno</span><span lang="en">How I coach</span></a>
@@ -167,13 +181,22 @@
           <p>El deporte siempre ha formado parte de mi vida. Hice atletismo durante varios años y nadé cinco años en club, primero en Trento y después en París. También he pasado por el crossfit, la calistenia y el culturismo, y desde hace dos años entreno en el club de triatlón Expatriés, en París.</p>
           <p>Cuando empecé en el triatlón lo hice como mucha gente: con mucha ilusión y poca idea. Entrenaba más de lo que debía, sin estructura y sin escuchar al cuerpo, y lo pagué con lesiones: del manguito rotador, del tendón rotuliano, periostitis… y las más serias, una tendinopatía del tibial posterior y una fractura por estrés del astrágalo.</p>
           <p>Esas lesiones me enseñaron lo que hoy es la base de mi forma de entrenar: entender por qué aparecen, cómo prevenirlas, reconocer las señales a tiempo y volver con seguridad, en coordinación con tu fisio cuando hace falta.</p>
-          <p>Estudié el doble grado en Matemáticas y Física, después un máster en Ciencia de Datos e Inteligencia Artificial entre París y Trento, y después me doctoré en Sorbonne Université e INRIA. Por eso me encantan los datos: pulso, potencia, ritmos, carga. Pero los números no lo cuentan todo, y aprender a escuchar a tu cuerpo importa igual.</p>
-          <p>Tanto, que estoy desarrollando Neap, una app para cuantificar el entrenamiento, y haciendo un estudio sobre entrenamiento y ciclo menstrual.</p>
         </div>
         <div lang="en">
           <p>Sport has always been part of my life. I did athletics for several years and swam with a club for five years, first in Trento and then in Paris. I've also done CrossFit, calisthenics and bodybuilding, and for the past two years I've trained with the Expatriés triathlon club in Paris.</p>
           <p>When I started triathlon, I did what a lot of people do: plenty of enthusiasm, not much of a plan. I trained more than I should have, with no structure and without listening to my body, and I paid for it with injuries: rotator cuff, patellar tendon, shin splints… and the most serious ones, posterior tibial tendinopathy and a stress fracture of the talus.</p>
           <p>Those injuries taught me what is now the foundation of how I coach: understanding why injuries happen, how to prevent them, spotting the warning signs early and coming back safely, working alongside your physio when needed.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap split tech">
+      <h3><span lang="es">Mi lado más técnico</span><span lang="en">My technical side</span></h3>
+      <div class="prose">
+        <div lang="es">
+          <p>Estudié el doble grado en Matemáticas y Física, después un máster en Ciencia de Datos e Inteligencia Artificial entre París y Trento, y después me doctoré en Sorbonne Université e INRIA. Por eso me encantan los datos: pulso, potencia, ritmos, carga. Pero los números no lo cuentan todo, y aprender a escuchar a tu cuerpo importa igual.</p>
+          <p>Tanto, que estoy desarrollando Neap, una app para cuantificar el entrenamiento, y haciendo un estudio sobre entrenamiento y ciclo menstrual.</p>
+        </div>
+        <div lang="en">
           <p>I studied a double degree in Mathematics and Physics, then a master's in Data Science and AI between Paris and Trento, and then completed a PhD at Sorbonne Université and INRIA. So yes, I love data: heart rate, power, pace, training load. But numbers don't tell the whole story, and learning to listen to your body matters just as much.</p>
           <p>So much so that I'm building Neap, an app to quantify training, and running a study on training and the menstrual cycle.</p>
         </div>
@@ -184,6 +207,25 @@
   <section id="como-entreno">
     <div class="wrap">
       <h2><span lang="es">Cómo entreno</span><span lang="en">How I coach</span></h2>
+      <figure class="climb">
+        <div class="scroll"><svg viewBox="0 0 1000 300" role="img" aria-labelledby="climb-t">
+          <title id="climb-t">Perfil de un puerto: doce semanas de subida gradual con semanas de descarga hasta el día de carrera / Climb profile: twelve weeks of gradual build with recovery weeks up to race day</title>
+          <path d="M50.0 232.0 L125.0 212.8 L125.0 250 L50.0 250 Z" fill="#A9BFA3" stroke="#F6F3EE" stroke-width="1.5"/><path d="M125.0 212.8 L200.0 187.2 L200.0 250 L125.0 250 Z" fill="#7F9C79" stroke="#F6F3EE" stroke-width="1.5"/><path d="M200.0 187.2 L275.0 197.7 L275.0 250 L200.0 250 Z" fill="#D6DFD0" stroke="#F6F3EE" stroke-width="1.5"/><path d="M275.0 197.7 L350.0 175.3 L350.0 250 L275.0 250 Z" fill="#7F9C79" stroke="#F6F3EE" stroke-width="1.5"/><path d="M350.0 175.3 L425.0 146.5 L425.0 250 L350.0 250 Z" fill="#5E7F5A" stroke="#F6F3EE" stroke-width="1.5"/><path d="M425.0 146.5 L500.0 157.0 L500.0 250 L425.0 250 Z" fill="#D6DFD0" stroke="#F6F3EE" stroke-width="1.5"/><path d="M500.0 157.0 L575.0 131.4 L575.0 250 L500.0 250 Z" fill="#7F9C79" stroke="#F6F3EE" stroke-width="1.5"/><path d="M575.0 131.4 L650.0 99.4 L650.0 250 L575.0 250 Z" fill="#3F5A3C" stroke="#F6F3EE" stroke-width="1.5"/><path d="M650.0 99.4 L725.0 112.0 L725.0 250 L650.0 250 Z" fill="#D6DFD0" stroke="#F6F3EE" stroke-width="1.5"/><path d="M725.0 112.0 L800.0 86.4 L800.0 250 L725.0 250 Z" fill="#7F9C79" stroke="#F6F3EE" stroke-width="1.5"/><path d="M800.0 86.4 L875.0 67.2 L875.0 250 L800.0 250 Z" fill="#A9BFA3" stroke="#F6F3EE" stroke-width="1.5"/><path d="M875.0 67.2 L950.0 74.2 L950.0 250 L875.0 250 Z" fill="#D6DFD0" stroke="#F6F3EE" stroke-width="1.5"/>
+          <path d="M50.0 232.0 L125.0 212.8 L200.0 187.2 L275.0 197.7 L350.0 175.3 L425.0 146.5 L500.0 157.0 L575.0 131.4 L650.0 99.4 L725.0 112.0 L800.0 86.4 L875.0 67.2 L950.0 74.2" fill="none" stroke="#22363F" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="87.5" y="238" text-anchor="middle" class="pct">+6%</text><text x="162.5" y="238" text-anchor="middle" class="pct">+8%</text><text x="237.5" y="238" text-anchor="middle" class="pct">−15%</text><text x="312.5" y="238" text-anchor="middle" class="pct">+7%</text><text x="387.5" y="238" text-anchor="middle" class="pct lt">+9%</text><text x="462.5" y="238" text-anchor="middle" class="pct">−15%</text><text x="537.5" y="238" text-anchor="middle" class="pct">+8%</text><text x="612.5" y="238" text-anchor="middle" class="pct lt">+10%</text><text x="687.5" y="238" text-anchor="middle" class="pct">−18%</text><text x="762.5" y="238" text-anchor="middle" class="pct">+8%</text><text x="837.5" y="238" text-anchor="middle" class="pct">+6%</text><text x="912.5" y="238" text-anchor="middle" class="pct">−10%</text>
+          
+          <line x1="40" y1="250" x2="960" y2="250" stroke="#22363F" stroke-width="1.5"/><line x1="50.0" y1="250" x2="50.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="125.0" y1="250" x2="125.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="200.0" y1="250" x2="200.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="275.0" y1="250" x2="275.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="350.0" y1="250" x2="350.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="425.0" y1="250" x2="425.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="500.0" y1="250" x2="500.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="575.0" y1="250" x2="575.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="650.0" y1="250" x2="650.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="725.0" y1="250" x2="725.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="800.0" y1="250" x2="800.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="875.0" y1="250" x2="875.0" y2="256" stroke="#22363F" stroke-width="1.5"/><line x1="950.0" y1="250" x2="950.0" y2="256" stroke="#22363F" stroke-width="1.5"/><text x="87.5" y="274" text-anchor="middle" class="wk">1</text><text x="162.5" y="274" text-anchor="middle" class="wk mid">2</text><text x="237.5" y="274" text-anchor="middle" class="wk mid">3</text><text x="312.5" y="274" text-anchor="middle" class="wk mid">4</text><text x="387.5" y="274" text-anchor="middle" class="wk mid">5</text><text x="462.5" y="274" text-anchor="middle" class="wk mid">6</text><text x="537.5" y="274" text-anchor="middle" class="wk mid">7</text><text x="612.5" y="274" text-anchor="middle" class="wk mid">8</text><text x="687.5" y="274" text-anchor="middle" class="wk mid">9</text><text x="762.5" y="274" text-anchor="middle" class="wk mid">10</text><text x="837.5" y="274" text-anchor="middle" class="wk mid">11</text><text x="912.5" y="274" text-anchor="middle" class="wk">12</text>
+          <text x="36" y="274" text-anchor="end" class="wk"><tspan lang="es">sem.</tspan><tspan lang="en">wk</tspan></text>
+          <line x1="950.0" y1="74.2" x2="950.0" y2="22.2" stroke="#22363F" stroke-width="3" stroke-linecap="round"/>
+          <path d="M950.0 24.2 q 11 -6 22 0 q -4 8 0 16 q -11 6 -22 0 Z" fill="#2E6E8E" stroke="#22363F" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="950.0" cy="74.2" r="7" fill="#2E6E8E" stroke="#22363F" stroke-width="2.5"/>
+          <text x="950.0" y="296" text-anchor="end" class="wk"><tspan lang="es">día de carrera</tspan><tspan lang="en">race day</tspan></text>
+        </svg></div>
+        <figcaption>
+          <span lang="es">Preparar una carrera es como subir un puerto: si sales a tope en las primeras rampas, no llegas arriba. Se sube a tu ritmo, con tramos más duros y otros para recuperar, y así llegas a la cima con piernas.</span>
+          <span lang="en">Preparing for a race is like riding up a mountain pass: go all out on the first ramps and you won't make it to the top. You climb at your own pace, with harder stretches and easier ones to recover, so you reach the summit with legs left.</span>
+        </figcaption>
+      </figure>
       <ul class="principles">
         <li>
           <h3><span lang="es">Objetivos realistas</span><span lang="en">Realistic goals</span></h3>
@@ -228,7 +270,7 @@
       </ul>
     </div>
     <div class="gallery" tabindex="0" aria-label="Fotos de carreras / Race photos">
-      <figure><img src="img/spreewald.jpg" alt="Elsa en el podio del 10 km del Spreewald" loading="lazy"><figcaption>Spreewald<span class="d"><span lang="es">2.ª general</span><span lang="en">2nd overall</span></span></figcaption></figure>
+      <figure class="wide"><img src="img/spreewald.jpg" alt="Podio del 10 km del Spreewald, con Elsa en el segundo puesto" loading="lazy"><figcaption>Spreewald<span class="d"><span lang="es">2.ª general</span><span lang="en">2nd overall</span></span></figcaption></figure>
       <figure><img src="img/etdf2026.jpg" alt="Elsa con su medalla en la cima del Mont Ventoux" loading="lazy"><figcaption>Mont Ventoux</figcaption></figure>
       <figure><img src="img/walchsee.jpg" alt="Elsa con su dorsal del Challenge Walchsee" loading="lazy"><figcaption>Walchsee</figcaption></figure>
       <figure><img src="img/etdf2025.jpg" alt="Elsa mordiendo su medalla de L'Étape du Tour Femmes" loading="lazy"><figcaption>Col de la Madeleine</figcaption></figure>
@@ -345,7 +387,7 @@
   function set(l){
     root.lang=l;
     btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.set===l ? 'true':'false');});
-    document.title = l==='es' ? 'Elsa López · Entrenadora de triatlón online' : 'Elsa López · Online triathlon coach';
+    document.title = l==='es' ? 'Elsa López Pérez · Entrenadora de triatlón online' : 'Elsa López Pérez · Online triathlon coach';
     try{localStorage.setItem('lang',l);}catch(e){}
   }
   var saved=null; try{saved=localStorage.getItem('lang');}catch(e){}
