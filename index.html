@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elsa López · Entrenadora de triatlón online</title>
+<meta name="description" content="Entrenamiento de triatlón online con objetivos realistas, progresión paso a paso y prehabilitación. / Online triathlon coaching with realistic goals, gradual progression and prehab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F3EE;      /* sand */
+    --ink:#22363F;     /* deep slate */
+    --soft:#E3E9DF;    /* pale sage */
+    --sage:#5E7F5A;    /* sage, buttons and highlights */
+    --sage-dk:#3F5A3C; /* contact band */
+    --water:#2E6E8E;   /* water blue, small accents */
+    --muted:#5F6F74;
+    --line:#DDD8CF;
+    --head:"Bricolage Grotesque","Bricolage Grotesque Variable",system-ui,sans-serif;
+    --body:"Figtree",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--body)}
+  img{max-width:100%}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible,.gallery:focus-visible{outline:3px solid var(--water);outline-offset:3px;border-radius:6px}
+
+  html[lang="es"] [lang="en"]:not(html),
+  html[lang="en"] [lang="es"]:not(html){display:none !important}
+
+  .wrap{max-width:72rem;margin:0 auto;padding:0 2rem}
+  h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;margin:0}
+  h2{font-weight:800;font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.02;margin-bottom:1.75rem}
+  h3{font-weight:700;font-size:1.25rem;letter-spacing:-.015em;margin-bottom:.35rem}
+  section{padding:5.5rem 0}
+
+  /* header */
+  header{padding:1.5rem 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .logo{font:700 1.35rem var(--head);letter-spacing:-.03em;text-decoration:none}
+  nav{display:flex;align-items:center;gap:1.8rem;font-size:1rem}
+  nav a{text-decoration:none}
+  nav a:hover{text-decoration:underline;text-underline-offset:5px}
+  .lang{display:flex;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden}
+  .lang button{font:600 .85rem var(--body);background:none;border:0;padding:.3rem .75rem;color:var(--ink);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  @media (max-width:820px){nav .navlink{display:none}}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;padding-top:2.5rem;padding-bottom:5rem}
+  .hi{font:600 1.35rem var(--head);color:var(--sage);margin:0 0 .6rem;letter-spacing:-.01em}
+  .hero h1{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(3rem,6.8vw,5rem);line-height:.98;letter-spacing:-.04em;margin-bottom:1.6rem}
+  .lede{font-size:1.25rem;max-width:31rem;margin:0 0 2rem}
+  .btn{display:inline-block;background:var(--sage);color:#fff;font-weight:600;padding:.9rem 1.6rem;border-radius:99px;text-decoration:none}
+  .btn:hover{background:var(--sage-dk)}
+  .textlink{margin-left:1.4rem;font-weight:600;text-decoration:none;border-bottom:2px solid var(--sage)}
+  .hero figure{margin:0}
+  .hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;display:block}
+  .hero figcaption{font-size:.9rem;color:var(--muted);margin-top:.6rem;padding-left:.4rem}
+  @media (max-width:820px){.hero{grid-template-columns:1fr;gap:2.5rem}.hero figure{max-width:26rem}}
+
+  /* soft band */
+  .band{background:var(--soft);border-radius:32px;margin:0 1.25rem;padding:4.5rem 0}
+  .split{display:grid;grid-template-columns:1fr 1.6fr;gap:3.5rem}
+  @media (max-width:820px){.split{grid-template-columns:1fr;gap:1rem}}
+  .prose p{margin:0 0 1.1rem;max-width:38rem}
+
+  /* principles */
+  .principles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:2.5rem 3.5rem}
+  .principles p{margin:0;color:var(--ink)}
+  .principles h3::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--sage);margin-right:.6rem;vertical-align:.15em}
+
+  /* races */
+  .races{list-style:none;margin:0;padding:0}
+  .races li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .races li:first-child{border-top:1px solid var(--line)}
+  .races .res{font-weight:600;color:var(--sage);text-align:right;white-space:nowrap}
+  @media (max-width:600px){.races li{flex-direction:column;gap:0}.races .res{text-align:left}}
+
+  .gallery{--gut:max(2rem,calc((100vw - 72rem)/2 + 2rem));display:flex;gap:1.1rem;overflow-x:auto;padding:2.5rem var(--gut) 1rem;scroll-padding-inline:var(--gut);scroll-snap-type:x proximity}
+  .gallery figure{flex:0 0 clamp(14rem,24vw,18rem);margin:0;scroll-snap-align:start}
+  .gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:var(--line)}
+  .gallery figcaption{font-size:.95rem;margin-top:.6rem;line-height:1.35}
+  .gallery figcaption span.d{display:block;color:var(--muted);font-size:.88rem}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1.5rem;align-items:start}
+  .project{background:#fff;border-radius:24px;overflow:hidden}
+  .project .shot{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+  .pbody{padding:1.5rem 1.8rem 1.8rem}
+  .project p{margin:.3rem 0 0}
+  .tag{display:inline-block;font:600 .75rem var(--body);letter-spacing:0;background:var(--soft);color:var(--sage-dk);border-radius:99px;padding:.15rem .6rem;vertical-align:.25em;margin-left:.3rem}
+  /* qualifications */
+  .quals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:0 3.5rem}
+  .quals li{padding:1rem 0;border-bottom:1px solid var(--line)}
+  .quals p{margin:0;color:var(--muted);font-size:1rem}
+
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.5rem}
+  .quote{background:#fff;border-radius:24px;padding:1.8rem 1.8rem 1.5rem;margin:0}
+  .quote blockquote{margin:0 0 1.2rem;font-size:1.1rem;line-height:1.55}
+  .quote blockquote::before{content:"“";display:block;font:800 3rem/1 var(--head);color:var(--sage);height:1.6rem}
+  .quote figcaption{font-weight:600;font-size:.98rem}
+  .quote figcaption span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.5rem}
+  .service{border:1.5px solid var(--line);border-radius:24px;padding:1.8rem}
+  .service.main{border-color:var(--sage);background:#fff}
+  .service p{margin:.3rem 0 0;font-size:1.02rem}
+  .note{color:var(--muted);margin-top:1.5rem;font-size:1rem}
+
+  /* contact */
+  .contact{background:var(--sage-dk);color:#fff;border-radius:32px;margin:0 1.25rem 1.25rem}
+  .contact h2{color:#fff}
+  .contact .btn{background:var(--bg);color:var(--ink)}
+  .contact .btn:hover{background:#fff}
+  .contact ul{list-style:none;padding:0;margin:2rem 0 0}
+  .contact li{margin:.35rem 0}
+  footer{padding:1.5rem 0 2.5rem;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">elsa lópez</a>
+    <nav aria-label="Menú">
+      <a class="navlink" href="#sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+      <a class="navlink" href="#como-entreno"><span lang="es">Cómo entreno</span><span lang="en">How I coach</span></a>
+      <a class="navlink" href="#carreras"><span lang="es">Carreras</span><span lang="en">Races</span></a>
+      <a class="navlink" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set="es" aria-pressed="true">ES</button>
+        <button type="button" data-set="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="hi"><span lang="es">Hola, soy Elsa 👋</span><span lang="en">Hi, I'm Elsa 👋</span></p>
+      <h1><span lang="es">Entrena en serio. Vive también.</span><span lang="en">Train seriously. Live too.</span></h1>
+      <p class="lede">
+        <span lang="es">Soy entrenadora de triatlón online. Te ayudo a llegar a meta sano, con objetivos realistas y un plan que se adapta a tu vida, no al revés.</span>
+        <span lang="en">I'm an online triathlon coach. I help you reach the finish line healthy, with realistic goals and a plan that fits around your life, not the other way round.</span>
+      </p>
+      <a class="btn" href="#contacto"><span lang="es">Cuéntame tu objetivo</span><span lang="en">Tell me your goal</span></a>
+      <a class="textlink" href="#sobre-mi"><span lang="es">Conóceme</span><span lang="en">About me</span></a>
+    </div>
+    <figure>
+      <img src="img/sena.jpg" alt="Elsa con su medalla y un café tras el Open Swim en el Sena">
+      <figcaption><span lang="es">París</span><span lang="en">Paris</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="sobre-mi" class="band">
+    <div class="wrap split">
+      <h2><span lang="es">Aprendí por las malas.</span><span lang="en">I learned the hard way.</span></h2>
+      <div class="prose">
+        <div lang="es">
+          <p>El deporte siempre ha formado parte de mi vida. Hice atletismo durante varios años y nadé cinco años en club, primero en Trento y después en París. También he pasado por el crossfit, la calistenia y el culturismo, y desde hace dos años entreno en el club de triatlón Expatriés, en París.</p>
+          <p>Cuando empecé en el triatlón lo hice como mucha gente: con mucha ilusión y poca idea. Entrenaba más de lo que debía, sin estructura y sin escuchar al cuerpo, y lo pagué con lesiones: del manguito rotador, del tendón rotuliano, periostitis… y las más serias, una tendinopatía del tibial posterior y una fractura por estrés del astrágalo.</p>
+          <p>Esas lesiones me enseñaron lo que hoy es la base de mi forma de entrenar: entender por qué aparecen, cómo prevenirlas, reconocer las señales a tiempo y volver con seguridad, en coordinación con tu fisio cuando hace falta.</p>
+          <p>Estudié el doble grado en Matemáticas y Física, después un máster en Ciencia de Datos e Inteligencia Artificial entre París y Trento, y después me doctoré en Sorbonne Université e INRIA. Por eso me encantan los datos: pulso, potencia, ritmos, carga. Pero los números no lo cuentan todo, y aprender a escuchar a tu cuerpo importa igual.</p>
+          <p>Tanto, que estoy desarrollando Neap, una app para cuantificar el entrenamiento, y haciendo un estudio sobre entrenamiento y ciclo menstrual.</p>
+        </div>
+        <div lang="en">
+          <p>Sport has always been part of my life. I did athletics for several years and swam with a club for five years, first in Trento and then in Paris. I've also done CrossFit, calisthenics and bodybuilding, and for the past two years I've trained with the Expatriés triathlon club in Paris.</p>
+          <p>When I started triathlon, I did what a lot of people do: plenty of enthusiasm, not much of a plan. I trained more than I should have, with no structure and without listening to my body, and I paid for it with injuries: rotator cuff, patellar tendon, shin splints… and the most serious ones, posterior tibial tendinopathy and a stress fracture of the talus.</p>
+          <p>Those injuries taught me what is now the foundation of how I coach: understanding why injuries happen, how to prevent them, spotting the warning signs early and coming back safely, working alongside your physio when needed.</p>
+          <p>I studied a double degree in Mathematics and Physics, then a master's in Data Science and AI between Paris and Trento, and then completed a PhD at Sorbonne Université and INRIA. So yes, I love data: heart rate, power, pace, training load. But numbers don't tell the whole story, and learning to listen to your body matters just as much.</p>
+          <p>So much so that I'm building Neap, an app to quantify training, and running a study on training and the menstrual cycle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-entreno">
+    <div class="wrap">
+      <h2><span lang="es">Cómo entreno</span><span lang="en">How I coach</span></h2>
+      <ul class="principles">
+        <li>
+          <h3><span lang="es">Objetivos realistas</span><span lang="en">Realistic goals</span></h3>
+          <p><span lang="es">No te voy a prometer milagros en tres semanas. Prefiero que llegues a tu objetivo sano y con ganas de seguir.</span><span lang="en">I won't promise miracles in three weeks. I'd rather you reach your goal healthy and keen to keep going.</span></p>
+        </li>
+        <li>
+          <h3><span lang="es">Poco a poco</span><span lang="en">One step at a time</span></h3>
+          <p><span lang="es">Progresiones adaptadas a tu experiencia y a tu punto de partida, con semanas de descarga para que el cuerpo asimile.</span><span lang="en">Progressions built around your experience and starting point, with recovery weeks so your body can adapt.</span></p>
+        </li>
+        <li>
+          <h3><span lang="es">Prehabilitación</span><span lang="en">Prehab</span></h3>
+          <p><span lang="es">Fuerza, movilidad y trabajo preventivo desde el primer día, no cuando ya duele.</span><span lang="en">Strength, mobility and injury prevention from day one, not once it already hurts.</span></p>
+        </li>
+        <li>
+          <h3><span lang="es">Entender el porqué</span><span lang="en">Knowing the why</span></h3>
+          <p><span lang="es">Cada sesión tiene un objetivo y quiero que sepas cuál es. Quien entiende su entrenamiento entrena mejor.</span><span lang="en">Every session has a purpose, and I want you to know what it is. Athletes who understand their training train better.</span></p>
+        </li>
+        <li>
+          <h3><span lang="es">Datos y sensaciones</span><span lang="en">Data and feel</span></h3>
+          <p><span lang="es">Uso pulso, potencia y carga para decidir, y lo que te dice el cuerpo para confirmar.</span><span lang="en">I use heart rate, power and load to make decisions, and what your body tells you to confirm them.</span></p>
+        </li>
+        <li>
+          <h3><span lang="es">En serio, pero viviendo</span><span lang="en">Serious, but with a life</span></h3>
+          <p><span lang="es">Viajes, trabajo, una semana complicada, una cena que no te quieres perder: el plan se adapta a lo que pasa. El objetivo es disfrutar y, claro, rendir.</span><span lang="en">Travel, work, a rough week, a dinner you don't want to miss: the plan adapts to what's going on. The goal is to enjoy it and, of course, to perform.</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="carreras" class="band">
+    <div class="wrap split">
+      <h2><span lang="es">Algunas de mis carreras</span><span lang="en">Some of my races</span></h2>
+      <ul class="races">
+        <li><span><span lang="es">Spreewald-Marathon, 10 km</span><span lang="en">Spreewald-Marathon, 10K</span> (2026)</span><span class="res"><span lang="es">2.ª general · 1.ª categoría</span><span lang="en">2nd overall · 1st age group</span></span></li>
+        <li><span><span lang="es">Challenge Kaiserwinkl-Walchsee, medio Ironman</span><span lang="en">Challenge Kaiserwinkl-Walchsee, half Ironman</span> (2026)</span><span class="res">Finisher</span></li>
+        <li><span>L'Étape du Tour de France Femmes (2025 <span lang="es">y</span><span lang="en">and</span> 2026)</span><span class="res">Finisher</span></li>
+        <li><span><span lang="es">Triatlón olímpico de Saint-Malo</span><span lang="en">Saint-Malo Olympic triathlon</span></span><span class="res">Finisher</span></li>
+        <li><span><span lang="es">Triatlón olímpico de Santander</span><span lang="en">Santander Olympic triathlon</span></span><span class="res">Finisher</span></li>
+        <li><span><span lang="es">Monte Cristo, 5 km</span><span lang="en">Monte Cristo 5K</span> (2025)</span><span class="res">Finisher</span></li>
+        <li><span><span lang="es">T24 de la Île de Ré, por equipos</span><span lang="en">T24 Île de Ré, team race</span></span><span class="res"></span></li>
+        <li><span><span lang="es">Open Swim en el Sena, París</span><span lang="en">Open Swim in the Seine, Paris</span></span><span class="res">Finisher</span></li>
+      </ul>
+    </div>
+    <div class="gallery" tabindex="0" aria-label="Fotos de carreras / Race photos">
+      <figure><img src="img/spreewald.jpg" alt="Elsa en el podio del 10 km del Spreewald" loading="lazy"><figcaption>Spreewald<span class="d"><span lang="es">2.ª general</span><span lang="en">2nd overall</span></span></figcaption></figure>
+      <figure><img src="img/etdf2026.jpg" alt="Elsa con su medalla en la cima del Mont Ventoux" loading="lazy"><figcaption>Mont Ventoux</figcaption></figure>
+      <figure><img src="img/walchsee.jpg" alt="Elsa con su dorsal del Challenge Walchsee" loading="lazy"><figcaption>Walchsee</figcaption></figure>
+      <figure><img src="img/etdf2025.jpg" alt="Elsa mordiendo su medalla de L'Étape du Tour Femmes" loading="lazy"><figcaption>Col de la Madeleine</figcaption></figure>
+      <figure><img src="img/t24.jpg" alt="Elsa y una compañera en neopreno antes de la salida del T24" loading="lazy"><figcaption>Île de Ré</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+      <div class="projects">
+        <article class="project">
+          <img class="shot" src="img/neap-1.jpg" alt="Tres pantallas de Neap: resumen semanal, recuperación y mejores potencias" loading="lazy">
+          <div class="pbody">
+            <h3>Neap <span class="tag"><span lang="es">Prototipo</span><span lang="en">Prototype</span></span></h3>
+            <p><span lang="es">Una app que estoy desarrollando para cuantificar el entrenamiento en un solo sitio: carga, forma y fatiga, curva de potencia, recuperación (VFC, pulso en reposo, sueño) y ciclo menstrual.</span><span lang="en">An app I'm building to quantify training in one place: load, fitness and fatigue, power curve, recovery (HRV, resting heart rate, sleep) and the menstrual cycle.</span></p>
+          </div>
+        </article>
+        <article class="project">
+          <img class="shot" src="img/neap-2.jpg" alt="Pantallas de Neap con el seguimiento del ciclo menstrual y la recuperación" loading="lazy">
+          <div class="pbody">
+            <h3><span lang="es">Entrenamiento y ciclo menstrual</span><span lang="en">Training and the menstrual cycle</span> <span class="tag"><span lang="es">En curso</span><span lang="en">Ongoing</span></span></h3>
+            <p><span lang="es">Un estudio con datos de relojes Garmin sobre cómo se relacionan el ciclo menstrual, la carga de entrenamiento y la recuperación.</span><span lang="en">A study using Garmin watch data on how the menstrual cycle, training load and recovery relate to each other.</span></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacion">
+    <div class="wrap">
+      <h2><span lang="es">Formación</span><span lang="en">Qualifications</span></h2>
+      <ul class="quals">
+        <li><h3>Brevet Fédéral 2 (BF2)</h3><p><span lang="es">Fédération Française de Triathlon, módulo adultos, 2026</span><span lang="en">French Triathlon Federation, adult module, 2026</span></p></li>
+        <li><h3>World Triathlon Community Level Coach</h3><p>World Triathlon, 2026</p></li>
+        <li><h3><span lang="es">Curso Superior de Entrenador de Triatlón</span><span lang="en">Advanced Triathlon Coaching Course</span></h3><p><span lang="es">Sport Coach Academy, 350 horas, 2026</span><span lang="en">Sport Coach Academy, 350 hours, 2026</span></p></li>
+        <li><h3><span lang="es">Entrenamiento con potencia</span><span lang="en">Power-based training</span></h3><p>Sport Coach Academy, 2026</p></li>
+        <li><h3>TrainingPeaks</h3><p>Sport Coach Academy, 2026</p></li>
+        <li><h3><span lang="es">Entrenamiento HIIT</span><span lang="en">HIIT training</span></h3><p>Sport Coach Academy, 2025</p></li>
+        <li><h3><span lang="es">Entrenamiento de larga distancia</span><span lang="en">Long-distance training</span></h3><p>Sport Coach Academy, 2025</p></li>
+        <li><h3>PSC1</h3><p><span lang="es">Primeros auxilios (Francia), 2026</span><span lang="en">First aid (France), 2026</span></p></li>
+        <li><h3><span lang="es">Club Expatriés, París</span><span lang="en">Expatriés triathlon club, Paris</span></h3><p><span lang="es">Entrenadora en prácticas, 2026</span><span lang="en">Trainee coach, 2026</span></p></li>
+        <li><h3><span lang="es">Idiomas</span><span lang="en">Languages</span></h3><p><span lang="es">Español, inglés y francés</span><span lang="en">Spanish, English and French</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMENTARIOS DE CLIENTES
+       Sustituye los textos entre [corchetes] por comentarios reales, con permiso de cada persona.
+       Para añadir más, copia un bloque <figure class="quote">…</figure>.
+       Si aún no tienes comentarios, borra esta sección entera (desde <section id="opiniones"> hasta su </section>). -->
+  <section id="opiniones" class="band">
+    <div class="wrap">
+      <h2><span lang="es">Lo que dicen</span><span lang="en">What athletes say</span></h2>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote><span lang="es">[Comentario real de un/a deportista]</span><span lang="en">[Real athlete testimonial]</span></blockquote>
+          <figcaption>[Nombre]<span><span lang="es">[Carrera u objetivo]</span><span lang="en">[Race or goal]</span></span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><span lang="es">[Comentario real de un/a deportista]</span><span lang="en">[Real athlete testimonial]</span></blockquote>
+          <figcaption>[Nombre]<span><span lang="es">[Carrera u objetivo]</span><span lang="en">[Race or goal]</span></span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><span lang="es">[Comentario real de un/a deportista]</span><span lang="en">[Real athlete testimonial]</span></blockquote>
+          <figcaption>[Nombre]<span><span lang="es">[Carrera u objetivo]</span><span lang="en">[Race or goal]</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <h2><span lang="es">Cómo podemos trabajar juntos</span><span lang="en">Ways to work together</span></h2>
+      <div class="services">
+        <div class="service main">
+          <h3><span lang="es">Plan online personalizado</span><span lang="en">Personalised online plan</span></h3>
+          <p><span lang="es">Entrenes donde entrenes: planificación semanal en TrainingPeaks, ajustes según cómo respondes y contacto directo conmigo.</span><span lang="en">Wherever you train: weekly planning on TrainingPeaks, adjusted to how you respond, with direct contact with me.</span></p>
+        </div>
+        <div class="service">
+          <h3><span lang="es">Análisis de datos</span><span lang="en">Data review</span></h3>
+          <p><span lang="es">Revisamos tus archivos de potencia, pulso y ritmo para ver en qué punto estás y qué mejorar.</span><span lang="en">We go through your power, heart-rate and pace files to see where you are and what to work on.</span></p>
+        </div>
+        <div class="service">
+          <h3><span lang="es">Asesoría puntual</span><span lang="en">One-off consultation</span></h3>
+          <p><span lang="es">Revisamos tu entrenamiento actual o preparamos una carrera concreta.</span><span lang="en">We review your current training or prepare for a specific race.</span></p>
+        </div>
+      </div>
+      <p class="note"><span lang="es">¿No sabes qué opción encaja contigo? Escríbeme y lo vemos juntos.</span><span lang="en">Not sure which option suits you? Get in touch and we'll work it out together.</span></p>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap prose">
+      <h2><span lang="es">¿Empezamos?</span><span lang="en">Shall we start?</span></h2>
+      <p><span lang="es">Cuéntame de dónde partes, qué te gustaría conseguir y cuánto tiempo tienes para entrenar. Te respondo personalmente.</span><span lang="en">Tell me where you're starting from, what you'd like to achieve and how much time you have to train. I'll reply personally.</span></p>
+      <a class="btn" href="mailto:elsa.lopez.133@gmail.com"><span lang="es">Escríbeme</span><span lang="en">Email me</span></a>
+      <ul>
+        <li>Email: <a href="mailto:elsa.lopez.133@gmail.com">elsa.lopez.133@gmail.com</a></li>
+        <li>Instagram: <a href="https://www.instagram.com/elsa_lopez98/" target="_blank" rel="noopener">@elsa_lopez98</a></li>
+        <li>Strava: <a href="https://strava.app.link/bWjxa52Se9b" target="_blank" rel="noopener">Elsa López Pérez</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Elsa López Pérez. <span lang="es">Entrenadora de triatlón online.</span><span lang="en">Online triathlon coach.</span></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function set(l){
+    root.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.set===l ? 'true':'false');});
+    document.title = l==='es' ? 'Elsa López · Entrenadora de triatlón online' : 'Elsa López · Online triathlon coach';
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('lang');}catch(e){}
+  set(saved || ((navigator.language||'es').toLowerCase().indexOf('es')===0 ? 'es':'en'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);});});
+})();
+</script>
+</body>
+</html>
